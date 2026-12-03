@@ -52,14 +52,6 @@ dataset_dimension_skip = {
     "f1_2011_practice_qualifying",
     # Covered by pods/testing/test_kalinka09_mel.py.
     "kalinka09_mel",
-    # Live Google API; CI gets 429 TooManyRequests.
-    "google_trends",
-    # Upstream GPmat raw URL 404s; needs datasets_mirror (separate backlog).
-    "swiss_roll",
-    "swiss_roll_1000",
-    # Live MAST/STScI downloads; CI often times out or connection-refuses.
-    "kepler_lightcurves",
-    "kepler_telescope",
 }
 
 

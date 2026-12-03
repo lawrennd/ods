@@ -346,9 +346,13 @@ def kepler_telescope_urls_files(datasets, messages=True):
             if not os.path.exists(cur_dataset_file):
                 file_download = [file_name]
                 resource["files"].append(file_download)
-                resource["urls"].append(
-                    kepler_url + "/" + kepler_id[:4] + "/" + kepler_id + "/"
-                )
+                # datasets_mirror hosts a flat directory; STScI used nested paths.
+                if "datasets_mirror" in kepler_url:
+                    resource["urls"].append(kepler_url)
+                else:
+                    resource["urls"].append(
+                        kepler_url + "/" + kepler_id[:4] + "/" + kepler_id + "/"
+                    )
     return resource
 
 
