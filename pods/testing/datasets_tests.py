@@ -57,6 +57,9 @@ dataset_dimension_skip = {
     # Upstream GPmat raw URL 404s; needs datasets_mirror (separate backlog).
     "swiss_roll",
     "swiss_roll_1000",
+    # Live MAST/STScI downloads; CI often times out or connection-refuses.
+    "kepler_lightcurves",
+    "kepler_telescope",
 }
 
 
