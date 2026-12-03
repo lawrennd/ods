@@ -50,8 +50,13 @@ dataset_dimension_skip = {
     "pmlr",
     # Mirror pack not published until curation lands; covered by dedicated tests.
     "f1_2011_practice_qualifying",
-    # Covered by pods/testing/test_kalinka09_mel.py (offline fixtures).
+    # Covered by pods/testing/test_kalinka09_mel.py.
     "kalinka09_mel",
+    # Live Google API; CI gets 429 TooManyRequests.
+    "google_trends",
+    # Upstream GPmat raw URL 404s; needs datasets_mirror (separate backlog).
+    "swiss_roll",
+    "swiss_roll_1000",
 }
 
 

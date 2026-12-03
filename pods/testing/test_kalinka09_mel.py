@@ -9,8 +9,8 @@ import pytest
 
 import pods
 
-# Prefer the sibling datasets_mirror checkout; fall back to CSVs in the ods root
-# (dev drop) so tests run before the GitHub mirror pack is published.
+# Prefer a sibling datasets_mirror checkout or root CSV drop for offline runs;
+# CI falls back to downloading from the published mirror.
 _ODS_ROOT = Path(__file__).resolve().parents[2]
 _FIXTURE_CANDIDATES = [
     _ODS_ROOT.parent / "datasets_mirror" / "kalinka09_mel",
@@ -28,19 +28,19 @@ def _find_source_dir():
 
 
 @pytest.fixture
-def fixture_datapath(tmp_path, monkeypatch):
-    """Point DATAPATH at a cache seeded from local Kalinka CSVs."""
-    source = _find_source_dir()
-    if source is None:
-        pytest.skip("kalinka09_mel.csv not found in datasets_mirror or ods root")
-
+def kalinka_datapath(tmp_path, monkeypatch):
+    """Isolate DATAPATH; seed from local CSVs when present."""
     cache = tmp_path / "datasets"
-    dest = cache / "kalinka09_mel"
-    dest.mkdir(parents=True)
-    for name in ("kalinka09_mel.csv", "kalinka09_mel_pdata.csv"):
-        (dest / name).write_bytes((source / name).read_bytes())
+    cache.mkdir(parents=True)
     monkeypatch.setattr(pods.access, "DATAPATH", str(cache))
     monkeypatch.setattr(pods.datasets, "DATAPATH", str(cache))
+
+    source = _find_source_dir()
+    if source is not None:
+        dest = cache / "kalinka09_mel"
+        dest.mkdir(parents=True)
+        for name in ("kalinka09_mel.csv", "kalinka09_mel_pdata.csv"):
+            (dest / name).write_bytes((source / name).read_bytes())
     return cache
 
 
@@ -53,11 +53,16 @@ def test_kalinka09_mel_catalogue_points_at_mirror():
     assert "Kalinka" in (resource.get("citation") or "")
 
 
-def test_kalinka09_mel_load_and_shape(fixture_datapath):
-    with mock.patch.object(
-        pods.access, "download_data", side_effect=AssertionError("network")
-    ):
-        data = pods.datasets.kalinka09_mel()
+def test_kalinka09_mel_load_and_shape(kalinka_datapath):
+    """Load from local seed when available; otherwise download from mirror."""
+    if pods.access.data_available("kalinka09_mel"):
+        with mock.patch.object(
+            pods.access, "download_data", side_effect=AssertionError("network")
+        ):
+            data = pods.datasets.kalinka09_mel()
+    else:
+        with mock.patch("builtins.input", return_value="Y"):
+            data = pods.datasets.kalinka09_mel()
 
     assert data["Y"].shape == (3590, 56)
     assert data["X"].shape == (56, 2)
@@ -68,11 +73,15 @@ def test_kalinka09_mel_load_and_shape(fixture_datapath):
     assert "Kalinka" in (data.get("citation") or "")
 
 
-def test_kalinka09_mel_normalize_mean_centres_genes(fixture_datapath):
-    with mock.patch.object(
-        pods.access, "download_data", side_effect=AssertionError("network")
-    ):
-        data = pods.datasets.kalinka09_mel(normalize=True)
+def test_kalinka09_mel_normalize_mean_centres_genes(kalinka_datapath):
+    if pods.access.data_available("kalinka09_mel"):
+        with mock.patch.object(
+            pods.access, "download_data", side_effect=AssertionError("network")
+        ):
+            data = pods.datasets.kalinka09_mel(normalize=True)
+    else:
+        with mock.patch("builtins.input", return_value="Y"):
+            data = pods.datasets.kalinka09_mel(normalize=True)
 
     means = data["Y"].mean(axis=1)
     assert np.allclose(means, 0.0, atol=1e-10)
