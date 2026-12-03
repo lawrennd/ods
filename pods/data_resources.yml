@@ -231,6 +231,29 @@ datasets:
   size: 389000000
   urls:
     - ftp://ftp.fruitfly.org/pub/embryo_tc_array_data/
+- name: kalinka09_mel
+  citation: >-
+    Alex T. Kalinka, Karolina M. Varga, Dave T. Gerrard, Stephan Preibisch,
+    David L. Corcoran, Julia Jarrells, Uwe Ohler, Casey M. Bergman and Pavel
+    Tomancak. Gene expression divergence recapitulates the developmental
+    hourglass model. Nature 468, 811–814 (09 December 2010).
+    doi:10.1038/nature09634
+  details: >-
+    D. melanogaster subset of the Kalinka et al. (2010) developmental
+    hourglass time series: 3590 genes measured across 56 arrays in 8 uneven
+    replicates at 2-hour developmental time points. Packaged historically by
+    James Hensman for SheffieldML compbio notebooks; Melanogaster rows only
+    from the multi-species experiment. ArrayExpress E-MTAB-404.
+  files:
+    - [kalinka09_mel.csv, kalinka09_mel_pdata.csv]
+  license: null
+  size: 2825952
+  urls:
+    - https://github.com/lawrennd/datasets_mirror/raw/main/kalinka09_mel/
+  original_urls:
+    - http://staffwww.dcs.sheffield.ac.uk/people/J.Hensman/data/
+    - http://publications.mpi-cbg.de/publications-sites/4240/Supplemental_Information_Summary.html#Raw_data
+    - https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-404/
 - name: google_trends
   citation: ""
   details: Google trends results.

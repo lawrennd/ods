@@ -466,6 +466,26 @@
         ],
         "original_urls": []
     },
+    "kalinka09_mel": {
+        "citation": "Alex T. Kalinka, Karolina M. Varga, Dave T. Gerrard, Stephan Preibisch, David L. Corcoran, Julia Jarrells, Uwe Ohler, Casey M. Bergman and Pavel Tomancak. Gene expression divergence recapitulates the developmental hourglass model. Nature 468, 811–814 (09 December 2010). doi:10.1038/nature09634",
+        "details": "D. melanogaster subset of the Kalinka et al. (2010) developmental hourglass time series: 3590 genes measured across 56 arrays in 8 uneven replicates at 2-hour developmental time points. Packaged historically by James Hensman for SheffieldML compbio notebooks; Melanogaster rows only from the multi-species experiment. ArrayExpress E-MTAB-404.",
+        "files": [
+            [
+                "kalinka09_mel.csv",
+                "kalinka09_mel_pdata.csv"
+            ]
+        ],
+        "license": null,
+        "size": 2825952,
+        "urls": [
+            "https://github.com/lawrennd/datasets_mirror/raw/main/kalinka09_mel/"
+        ],
+        "original_urls": [
+            "http://staffwww.dcs.sheffield.ac.uk/people/J.Hensman/data/",
+            "http://publications.mpi-cbg.de/publications-sites/4240/Supplemental_Information_Summary.html#Raw_data",
+            "https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-404/"
+        ]
+    },
     "mauna_loa": {
         "citation": "Mauna Loa Data. Dr. Pieter Tans, NOAA/ESRL (www.esrl.noaa.gov/gmd/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).",
         "details": "The 'average' column contains the monthly mean CO2 mole fraction determined from daily averages.  The mole fraction of CO2, expressed as parts per million (ppm) is the number of molecules of CO2 in every one million molecules of dried air (water vapor removed).  If there are missing days concentrated either early or late in the month, the monthly mean is corrected to the middle of the month using the average seasonal cycle.  Missing months are denoted by -99.99. The 'interpolated' column includes average values from the preceding column and interpolated values where data are missing.  Interpolated values are computed in two steps.  First, we compute for each month the average seasonal cycle in a 7-year window around each monthly value.  In this way the seasonal cycle is allowed to change slowly over time.  We then determine the 'trend' value for each month by removing the seasonal cycle; this result is shown in the 'trend' column.  Trend values are linearly interpolated for missing months. The interpolated monthly mean is then the sum of the average seasonal cycle value and the trend value for the missing month.\n\nNOTE: In general, the data presented for the last year are subject to change, depending on recalibration of the reference gas mixtures used, and other quality control procedures. Occasionally, earlier years may also be changed for the same reasons.  Usually these changes are minor.\n\nCO2 expressed as a mole fraction in dry air, micromol/mol, abbreviated as ppm \n\n (-99.99 missing data;  -1 no data for daily means in month)",

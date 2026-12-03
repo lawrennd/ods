@@ -40,6 +40,7 @@ Each CIP can have one of the following statuses:
 - [CIP-0003](./cip0003.md): Pods dataset access via lynguine materialise (In Progress)
 - [CIP-0004](./cip0004.md): Migrate package management from Poetry to uv (Proposed)
 - [CIP-0005](./cip0005.md): 2011 F1 practice–qualifying dataset via datasets_mirror (In Progress)
+- [CIP-0006](./cip0006.md): Kalinka et al. (2010) D. melanogaster hourglass expression via datasets_mirror (Implemented)
 
 ## Creating a Good CIP
 
