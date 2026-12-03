@@ -394,16 +394,25 @@
     },
     "google_trends": {
         "citation": "",
-        "details": "Google trends results.",
+        "details": "Google trends results. Default teaching query (big data / data science / machine learning) is mirrored as a static CSV; other queries still hit the live Google Trends API via pytrends when refresh_data=True or the local cache is empty.",
         "files": [
             [
-                
+                "data.csv"
+            ]
+        ],
+        "dirs": [
+            [
+                "big_data-data_science-machine_learning"
             ]
         ],
         "license": null,
-        "size": 0,
+        "size": 8192,
         "urls": [
-            "http://www.google.com/trends/"
+            "https://github.com/lawrennd/datasets_mirror/raw/main/google_trends/"
+        ],
+        "original_urls": [
+            "http://www.google.com/trends/",
+            "https://trends.google.com/"
         ]
     },
     
@@ -442,13 +451,17 @@
 	"original_urls": []
     },
     "kepler_telescope_base": {
-        "citation": "",
-        "details": "The Kepler spacecraft was launched into an earth trailing orbit and stared at a 100 sq. degree patch of sky near Cygnus in order to measure the brightness variations of about 200,000 stars.  It's primary mission was to find exoplanets transiting these stars and to determine the prevalence of exoplanets in the Galaxy.  The Kepler spacecraft rotated by 90 degrees every 90 days in order to keep the solar panels pointing at the sun and thus the Kepler data is divided into 90-day quarters. Kepler only downloaded the pixels surrounding selected stars of interest at either a 30-minute or 1-minute cadence. The mission produced a flux time series for each star and searched these light curves for the presence of a transiting exoplanet.  In addition to discovering exoplanets, Kepler data has been used to study the variability of stars and eclipsing binaries.",
+        "citation": "Data from Kepler space mission used by David Hogg and Kate Storey-Fisher for their NeurIPS tutorial https://dwh.gg/NeurIPSastro1",
+        "details": "The Kepler spacecraft was launched into an earth trailing orbit and stared at a 100 sq. degree patch of sky near Cygnus in order to measure the brightness variations of about 200,000 stars.  It's primary mission was to find exoplanets transiting these stars and to determine the prevalence of exoplanets in the Galaxy.  The Kepler spacecraft rotated by 90 degrees every 90 days in order to keep the solar panels pointing at the sun and thus the Kepler data is divided into 90-day quarters. Kepler only downloaded the pixels surrounding selected stars of interest at either a 30-minute or 1-minute cadence. The mission produced a flux time series for each star and searched these light curves for the presence of a transiting exoplanet.  In addition to discovering exoplanets, Kepler data has been used to study the variability of stars and eclipsing binaries. pods mirrors the NeurIPS-tutorial quarter-3 KEP_Mag<8 pack as a flat directory on datasets_mirror.",
         "files": null,
         "license": null,
-        "size": null,
+        "size": 30408704,
         "urls": [
-            "https://archive.stsci.edu/missions/kepler/lightcurves/"
+            "https://github.com/lawrennd/datasets_mirror/raw/main/kepler_telescope/"
+        ],
+        "original_urls": [
+            "https://archive.stsci.edu/missions/kepler/lightcurves/",
+            "http://archive.stsci.edu/kepler/data_search/search.php"
         ]
     },
     "isomap_face_data": {
@@ -465,6 +478,26 @@
             "https://github.com/lawrennd/datasets_mirror/raw/main/isomap_face_data/"
         ],
         "original_urls": []
+    },
+    "kalinka09_mel": {
+        "citation": "Alex T. Kalinka, Karolina M. Varga, Dave T. Gerrard, Stephan Preibisch, David L. Corcoran, Julia Jarrells, Uwe Ohler, Casey M. Bergman and Pavel Tomancak. Gene expression divergence recapitulates the developmental hourglass model. Nature 468, 811–814 (09 December 2010). doi:10.1038/nature09634",
+        "details": "D. melanogaster subset of the Kalinka et al. (2010) developmental hourglass time series: 3590 genes measured across 56 arrays in 8 uneven replicates at 2-hour developmental time points. Packaged historically by James Hensman for SheffieldML compbio notebooks; Melanogaster rows only from the multi-species experiment. ArrayExpress E-MTAB-404.",
+        "files": [
+            [
+                "kalinka09_mel.csv",
+                "kalinka09_mel_pdata.csv"
+            ]
+        ],
+        "license": null,
+        "size": 2825952,
+        "urls": [
+            "https://github.com/lawrennd/datasets_mirror/raw/main/kalinka09_mel/"
+        ],
+        "original_urls": [
+            "http://staffwww.dcs.sheffield.ac.uk/people/J.Hensman/data/",
+            "http://publications.mpi-cbg.de/publications-sites/4240/Supplemental_Information_Summary.html#Raw_data",
+            "https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-404/"
+        ]
     },
     "mauna_loa": {
         "citation": "Mauna Loa Data. Dr. Pieter Tans, NOAA/ESRL (www.esrl.noaa.gov/gmd/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).",
@@ -823,7 +856,7 @@
     },
     "swiss_roll": {
         "citation": "A Global Geometric Framework for Nonlinear Dimensionality Reduction, J. B. Tenenbaum, V. de Silva and J. C. Langford, Science 290 (5500): 2319-2323, 22 December 2000",
-        "details": "Swiss roll data made available by Tenenbaum, de Silva and Langford to demonstrate isomap, available from http://isomap.stanford.edu/datasets.html.",
+        "details": "Swiss roll data made available by Tenenbaum, de Silva and Langford to demonstrate isomap, available from http://isomap.stanford.edu/datasets.html. Mirrored from the historical SheffieldML/GPmat pack after the raw GitHub path 404'd.",
         "files": [
             [
                 "swiss_roll_data.mat"
@@ -832,6 +865,10 @@
         "license": null,
         "size": 800256,
         "urls": [
+            "https://github.com/lawrennd/datasets_mirror/raw/main/swiss_roll/"
+        ],
+        "original_urls": [
+            "http://isomap.stanford.edu/datasets.html",
             "https://github.com/SheffieldML/GPmat/raw/master/datasets/data/"
         ]
     },

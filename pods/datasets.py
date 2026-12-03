@@ -965,6 +965,44 @@ def fruitfly_tomancak(data_set="fruitfly_tomancak", gene_number=None):
     return access.data_details_return({"X": X, "Y": Y, "gene_number": gene_number}, data_set)
 
 
+def kalinka09_mel(data_set="kalinka09_mel", normalize=False):
+    """D. melanogaster developmental expression from Kalinka et al. (2010).
+
+    Returns the Melanogaster-only extract historically distributed by James
+    Hensman for SheffieldML compbio notebooks: 3590 genes across 56 arrays in
+    eight uneven replicates. ``Y`` is genes × samples (matching the notebook
+    layout). ``times`` are developmental hours; ``replicates`` are replicate
+    indices 1–8. Set ``normalize=True`` to mean-centre each gene (as in the
+    historical notebook).
+    """
+    if not access.data_available(data_set):
+        access.download_data(data_set)
+
+    dir_path = os.path.join(access.DATAPATH, data_set)
+    expr_path = os.path.join(dir_path, "kalinka09_mel.csv")
+    pdata_path = os.path.join(dir_path, "kalinka09_mel_pdata.csv")
+    Y = np.loadtxt(expr_path, delimiter=",", usecols=range(1, 57))
+    gene_names = np.loadtxt(expr_path, delimiter=",", usecols=[0], dtype=str)
+    replicates, times = np.loadtxt(pdata_path, delimiter=",").T
+    if normalize:
+        Y = Y - Y.mean(axis=1, keepdims=True)
+    X = np.column_stack((times, replicates))
+    return access.data_details_return(
+        {
+            "Y": Y,
+            "X": X,
+            "gene_names": gene_names,
+            "replicates": replicates,
+            "times": times,
+            "info": (
+                "D. melanogaster subset of Kalinka et al. (2010) hourglass "
+                "developmental time series (ArrayExpress E-MTAB-404)."
+            ),
+        },
+        data_set,
+    )
+
+
 def drosophila_protein(data_set="drosophila_protein"):
     if not access.data_available(data_set):
         access.download_data(data_set)
@@ -1037,28 +1075,44 @@ if PYTRENDS_AVAILABLE:
         file = "data.csv"
         file_name = os.path.join(dir_path, file)
         if not os.path.exists(file_name) or refresh_data:
-            print(
-                "Accessing Google trends to acquire the data. Note that repeated accesses will result in a block due to a google terms of service violation. Failure at this point may be due to such blocks."
-            )
-            # quote the query terms.
-            quoted_terms = []
-            for term in query_terms:
-                quoted_terms.append(quote(term))
             print("Query terms: ", ", ".join(query_terms))
+            mirrored = False
+            # Prefer a mirrored snapshot when one exists (avoids Google 429s in CI).
+            if not refresh_data:
+                try:
+                    print("Trying datasets_mirror snapshot for google trends...")
+                    access.download_url(
+                        url=(
+                            "https://github.com/lawrennd/datasets_mirror/raw/main/"
+                            "google_trends/" + dir_name + "/" + file
+                        ),
+                        dir_name=access.DATAPATH,
+                        store_directory=os.path.join("google_trends", dir_name),
+                    )
+                    mirrored = os.path.exists(file_name)
+                except Exception as exc:
+                    print("No mirror snapshot available ({}); falling back to live Google Trends.".format(exc))
+            if not mirrored:
+                print(
+                    "Accessing Google trends to acquire the data. Note that repeated accesses will result in a block due to a google terms of service violation. Failure at this point may be due to such blocks."
+                )
+                print("Fetching query:")
+                pytrends = TrendReq(hl="en-US", tz=0)
+                pytrends.build_payload(query_terms, cat=0, timeframe="all", geo="", gprop="")
+                df = pytrends.interest_over_time()
+                print("Done.")
+                if not os.path.isdir(dir_path):
+                    os.makedirs(dir_path)
 
-            print("Fetching query:")
-            pytrends = TrendReq(hl="en-US", tz=0)
-            pytrends.build_payload(query_terms, cat=0, timeframe="all", geo="", gprop="")
-            df = pytrends.interest_over_time()
-            print("Done.")
-            if not os.path.isdir(dir_path):
-                os.makedirs(dir_path)
-
-            df["Date"] = df.index
-            df = df.set_index(np.array(range(len(df.index))))
-            df = df.rename({"date": "Date"})
-            df.to_csv(file_name)
-            loaddf = False
+                df["Date"] = df.index
+                df = df.set_index(np.array(range(len(df.index))))
+                df = df.rename({"date": "Date"})
+                df.to_csv(file_name)
+                loaddf = False
+            else:
+                print("Using mirrored google trends snapshot.")
+                df = pd.read_csv(file_name, parse_dates=[0])
+                loaddf = True
         else:
             print(
                 "Reading cached data for google trends. To refresh the cache set 'refresh_data=True' when calling this function."

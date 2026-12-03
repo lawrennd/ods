@@ -16,7 +16,7 @@ This file provides an overview of all current backlog items organized by categor
 
 ### Proposed
 
-*No tasks currently proposed.*
+- [Point SheffieldML notebooks at pods.datasets.kalinka09_mel](documentation/2026-12-03_kalinka09-mel-notebook-migration.md)
 
 
 ## Infrastructure
@@ -83,6 +83,8 @@ This file provides an overview of all current backlog items organized by categor
 ---
 
 ## Recently Completed Tasks
+
+- [Publish Kalinka Melanogaster pack and pods.datasets.kalinka09_mel](features/2026-12-03_kalinka09-mel-mirror-and-loader.md)
 
 - [Drop Python 3.9 support; keep unpinned Poetry in CI](infrastructure/2026-10-17_drop-python-3.9.md)
 

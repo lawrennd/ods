@@ -60,15 +60,13 @@ import unittest
 class AccessTests(unittest.TestCase):
     def test_download_url(self):
         """access_tests: Test the download url"""
-        filename = "access.py"
-        download_name = "tmp.py"
-        # Download the file to current directory
+        # Use a stable root file so this does not break when pods/*.py change on a PR.
+        filename = "LICENSE.txt"
+        download_name = "tmp_license.txt"
         pods.access.download_url(
-            "https://raw.githubusercontent.com/lawrennd/ods/master/pods/" + filename,
+            "https://raw.githubusercontent.com/lawrennd/ods/main/" + filename,
             dir_name=".",
             save_name=download_name,
         )
-        # Get path of original module
-        path = os.path.dirname(pods.__file__)
-        # Compare files
+        path = os.path.dirname(os.path.dirname(pods.__file__))
         self.assertTrue(filecmp.cmp(os.path.join(path, filename), download_name))

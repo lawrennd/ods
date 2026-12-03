@@ -50,6 +50,8 @@ dataset_dimension_skip = {
     "pmlr",
     # Mirror pack not published until curation lands; covered by dedicated tests.
     "f1_2011_practice_qualifying",
+    # Covered by pods/testing/test_kalinka09_mel.py.
+    "kalinka09_mel",
 }
 
 
