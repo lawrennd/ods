@@ -1011,5 +1011,27 @@
             "https://github.com/lawrennd/datasets_mirror/raw/main/f1_2011_practice_qualifying/"
         ],
         "original_urls": []
+    },
+    "sod1_mouse_tflink": {
+        "citation": "Liska O, Bohar B, Hidas A, Korcsmaros T, et al. TFLink: an integrated gateway to access transcription factor-target gene interactions for multiple species. Database (Oxford). 2022. doi:10.1093/database/baac083. Affymetrix Mouse430_2 probe mapping via GEO GPL1261. Expression genes from Nardo et al., Brain 2013 (GSE46298 / pods sod1_mouse).",
+        "details": "Binary TF-gene connectivity for Affymetrix Mouse430_2 probes used by sod1_mouse, built from TFLink Mus musculus small-scale interactions. Panel includes Nardo-related TFs (Stat3, Spi1, Egr1, Atf3, Nfe2l2) plus top small-scale regulators by on-array degree.",
+        "files": [
+            [
+                "sod1_tflink_connectivity.csv.gz",
+                "sod1_tflink_connectivity_nonzero.csv.gz",
+                "tf_panel.csv",
+                "gpl1261_probe_symbol.csv",
+                "README.md"
+            ]
+        ],
+        "license": null,
+        "size": 876000,
+        "urls": [
+            "https://github.com/lawrennd/datasets_mirror/raw/main/sod1_mouse_tflink/"
+        ],
+        "original_urls": [
+            "https://cdn.netbiol.org/tflink/download_files/TFLink_Mus_musculus_interactions_All_simpleFormat_v1.0.tsv.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL1nnn/GPL1261/annot/GPL1261.annot.gz"
+        ]
     }
 }
