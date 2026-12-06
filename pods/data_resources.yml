@@ -1121,3 +1121,16 @@ datasets:
     original_urls:
       - https://archive.stsci.edu/missions/kepler/lightcurves/
       - http://archive.stsci.edu/kepler/data_search/search.php
+
+- name: sod1_mouse_tflink
+  citation: >-
+    Liska O, Bohar B, Hidas A, Korcsmaros T, et al. TFLink: an integrated gateway
+    to access transcription factor-target gene interactions for multiple species.
+    Database (Oxford). 2022. doi:10.1093/database/baac083.
+  details: >-
+    Binary TF-gene connectivity for Affymetrix Mouse430_2 probes in sod1_mouse,
+    from TFLink Mus musculus small-scale interactions.
+  files:
+    - [sod1_tflink_connectivity.csv.gz, sod1_tflink_connectivity_nonzero.csv.gz, tf_panel.csv, gpl1261_probe_symbol.csv, README.md]
+  urls:
+    - https://github.com/lawrennd/datasets_mirror/raw/main/sod1_mouse_tflink/

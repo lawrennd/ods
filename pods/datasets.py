@@ -868,6 +868,40 @@ def sod1_mouse(data_set="sod1_mouse"):
     return access.data_details_return({"Y": Y}, data_set)
 
 
+
+def sod1_mouse_tflink(data_set="sod1_mouse_tflink"):
+    """TFLink-derived TF–gene connectivity for Affymetrix probes in ``sod1_mouse``.
+
+    Returns a binary binding matrix ``S`` (probes × TFs) built from TFLink
+    *Mus musculus* small-scale interactions, mapped via GEO GPL1261 symbols.
+    The TF panel prioritises Nardo et al. (Brain 2013) regulators (Stat3, Spi1,
+    Egr1, Atf3, Nfe2l2) and fills remaining columns with high-degree small-scale
+    TFs on the array.
+    """
+    if not access.data_available(data_set):
+        access.download_data(data_set)
+
+    dir_path = os.path.join(access.DATAPATH, data_set)
+    S = pd.read_csv(
+        os.path.join(dir_path, "sod1_tflink_connectivity.csv.gz"),
+        index_col=0,
+        compression="gzip",
+    )
+    panel = pd.read_csv(os.path.join(dir_path, "tf_panel.csv"))
+    return access.data_details_return(
+        {
+            "S": S,
+            "transcription_factors": list(S.columns),
+            "panel": panel,
+            "info": (
+                "Binary TF–gene connectivity for sod1_mouse Affymetrix probes "
+                "from TFLink small-scale mouse interactions."
+            ),
+        },
+        data_set,
+    )
+
+
 def spellman_yeast(data_set="spellman_yeast"):
     """This is the classic Spellman et al 1998 Yeast Cell Cycle gene expression data that is widely used as a benchmark."""
     if not access.data_available(data_set):
