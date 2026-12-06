@@ -9,10 +9,10 @@
         ],
         "license": null,
         "size": 180913792,
-	"urls": [
+        "urls": [
             "https://github.com/lawrennd/datasets_mirror/raw/main/airline_delay/"
         ],
-	"original_urls": []
+        "original_urls": []
     },
     "bmi_steps": {
         "citation": "A Hypothesis is a Liability. I. Yanai and M. Lercher",
@@ -43,7 +43,7 @@
             "https://github.com/lawrennd/datasets_mirror/raw/main/ankur_pose_data/"
         ],
         "original_urls": []
-    },    
+    },
     "boston_housing": {
         "citation": "Harrison, D. and Rubinfeld, D.L. 'Hedonic prices and the demand for clean air', J. Environ. Economics & Management, vol.5, 81-102, 1978.",
         "details": "The Boston Housing data relates house values in Boston to a range of input variables.",
@@ -182,7 +182,7 @@
     },
     "drosophila_protein": {
         "citation": "Becker K, Balsa-Canto E, Cicin-Sain D, Hoermann A, Janssens H, et al. (2013) Reverse-Engineering Post-Transcriptional Regulation of Gap Genes in Drosophila melanogaster. PLoS Comput Biol 9(10): e1003281. doi:10.1371/journal.pcbi.1003281",
-        "details": "Expression of the gap genes Krüppel, knirps, and giant in Drosophila melanogaster. Data includes quantitative datasets of gap gene mRNA and protein expression to solve and fit a model of post-transcriptional regulation, and establish its structural and practical identifiability",
+        "details": "Expression of the gap genes Kr\u00fcppel, knirps, and giant in Drosophila melanogaster. Data includes quantitative datasets of gap gene mRNA and protein expression to solve and fit a model of post-transcriptional regulation, and establish its structural and practical identifiability",
         "files": [
             [
                 "becker_et_al.csv"
@@ -221,8 +221,11 @@
             ]
         ],
         "license": null,
-        "size": 1674161,
+        "size": 7425750,
         "urls": [
+            "https://github.com/lawrennd/datasets_mirror/raw/main/lee_yeast_ChIP/"
+        ],
+        "original_urls": [
             "http://jura.wi.mit.edu/young_public/regulatory_network/"
         ]
     },
@@ -298,8 +301,8 @@
         ]
     },
     "uk_apartments": {
-        "citation": "J. Hensman, N. Fusi and N. D. Lawrence, Gaussian Processes for Big Data, UAI 2013, §4.2. Contains HM Land Registry data © Crown copyright and database right 2012–2013.",
-        "details": "Contemporaneous monthly HM Land Registry Price Paid releases, February 2012–September 2013, mirrored from the Internet Archive and the UK Government Web Archive. pods.datasets.uk_apartments(start, end) downloads the requested lodgement months (default February–October 2012, as in Hensman, Fusi and Lawrence 2013) and lets the caller choose property type and record-status filters. These are the original monthly publications, not a later yearly snapshot and not a geocoded extract.",
+        "citation": "J. Hensman, N. Fusi and N. D. Lawrence, Gaussian Processes for Big Data, UAI 2013, \u00a74.2. Contains HM Land Registry data \u00a9 Crown copyright and database right 2012\u20132013.",
+        "details": "Contemporaneous monthly HM Land Registry Price Paid releases, February 2012\u2013September 2013, mirrored from the Internet Archive and the UK Government Web Archive. pods.datasets.uk_apartments(start, end) downloads the requested lodgement months (default February\u2013October 2012, as in Hensman, Fusi and Lawrence 2013) and lets the caller choose property type and record-status filters. These are the original monthly publications, not a later yearly snapshot and not a geocoded extract.",
         "files": [
             [
                 "2012-02.csv"
@@ -341,7 +344,7 @@
     "fruitfly_tomancak_cel_files": {
         "citation": "'Systematic determination of patterns of gene expression during Drosophila embryogenesis' Pavel Tomancak, Amy Beaton, Richard Weiszmann, Elaine Kwan, ShengQiang Shu, Suzanna E Lewis, Stephen Richards, Michael Ashburner, Volker Hartenstein, Susan E Celniker, and Gerald M Rubin",
         "details": "Gene expression results from blastoderm development in Drosophila Melanogaster.",
-        "files": [ 
+        "files": [
             [
                 "embryo_tc_4_1.CEL",
                 "embryo_tc_4_2.CEL",
@@ -415,7 +418,6 @@
             "https://trends.google.com/"
         ]
     },
-    
     "hapmap3": {
         "citation": "Gibbs, Richard A., et al. 'The international HapMap project.' Nature 426.6968 (2003): 789-796.",
         "details": "HapMap Project: Single Nucleotide Polymorphism sequenced in all human populations. \n        The HapMap phase three SNP dataset - 1184 samples out of 11 populations.\n        See http://www.nature.com/nature/journal/v426/n6968/abs/nature02168.html for details.\n\n        SNP_matrix (A) encoding [see Paschou et all. 2007 (PCA-Correlated SNPs...)]:\n        Let (B1,B2) be the alphabetically sorted bases, which occur in the j-th SNP, then\n\n              /  1, iff SNPij==(B1,B1)\n        Aij = |  0, iff SNPij==(B1,B2)\n              \\\\ -1, iff SNPij==(B2,B2)\n\n        The SNP data and the meta information (such as iid, sex and phenotype) are\n        stored in the dataframe datadf, index is the Individual ID, \n        with following columns for metainfo:\n\n            * family_id   -> Family ID\n            * paternal_id -> Paternal ID\n            * maternal_id -> Maternal ID\n            * sex         -> Sex (1=male; 2=female; other=unknown)\n            * phenotype   -> Phenotype (-9, or 0 for unknown)\n            * population  -> Population string (e.g. 'ASW' - 'YRI')\n            * rest are SNP rs (ids)\n\n        More information is given in infodf:\n\n            * Chromosome:\n                - autosomal chromosemes                -> 1-22\n                - X    X chromosome                    -> 23\n                - Y    Y chromosome                    -> 24\n                - XY   Pseudo-autosomal region of X    -> 25\n                - MT   Mitochondrial                   -> 26\n            * Relative Positon (to Chromosome) [base pairs]\n\n        ",
@@ -433,22 +435,22 @@
         ]
     },
     "hospitalized_covid": {
-	"citation": "Israeli data: How can efficacy vs. severe disease be strong when 60% of hospitalized are vaccinated? by Jeffrey Morris 17th August 2021 available from https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated",
-	"details": "Datasets from the Israeli government data dashboard (https://datadashboard.health.gov.il/COVID-19/) showing the number of hospitalized Covid19 patients grouped by age and vaccination status as downloaded by Jeffrey Morris to analyze disease efficacy of vaccinated vs non-vaccinated.",
-	"files" : [
-	    [
-		"Israeli_data_August_15_2021 original.xlsx",
-		"Israeli_data_August_15_2021.xlsx",
-		"Downloaded data 9-3-21.xlsx",
-		"Israel data September 2.xlsx"
-	    ]
-	],
-	"license": "The service is offered to the public 'as is'('As Is').The State of Israel will not be responsible for adjusting the service For the user's needs. Also, noThe State of Israel shall be responsible for errors or omissions in the material presented in the service. The State of Israel shall not be liable for changes made to the material presented in the service by the user or by any Third party'.The user alone will be responsible for the way he uses the service. The State of Israel will not be held responsibleFor any damage causedTo the user or to any third party as a direct or indirect result of the use of the service, including damage Caused by the use of software applications downloaded directly through the service or activated as a result of the use In the service, including applicationsActive-X, JavaScript, Java.For the purposes of this section, 'State of Israel' means, including its employees And its representatives.pay attentionA: In case of conflict or failure-Match between information published in the database and what appears in publications The written form of the State of Israel, only the wording and content appearing in such official publications will be considered As true. The firm will not be liable for any liability or liability of any kind for such non-compliance.",
-	"size" : 0,
-	"urls": [
-	    "https://github.com/lawrennd/datasets_mirror/raw/main/hospitalized_covid/"
-	],
-	"original_urls": []
+        "citation": "Israeli data: How can efficacy vs. severe disease be strong when 60% of hospitalized are vaccinated? by Jeffrey Morris 17th August 2021 available from https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated",
+        "details": "Datasets from the Israeli government data dashboard (https://datadashboard.health.gov.il/COVID-19/) showing the number of hospitalized Covid19 patients grouped by age and vaccination status as downloaded by Jeffrey Morris to analyze disease efficacy of vaccinated vs non-vaccinated.",
+        "files": [
+            [
+                "Israeli_data_August_15_2021 original.xlsx",
+                "Israeli_data_August_15_2021.xlsx",
+                "Downloaded data 9-3-21.xlsx",
+                "Israel data September 2.xlsx"
+            ]
+        ],
+        "license": "The service is offered to the public 'as is'('As Is').The State of Israel will not be responsible for adjusting the service For the user's needs. Also, noThe State of Israel shall be responsible for errors or omissions in the material presented in the service. The State of Israel shall not be liable for changes made to the material presented in the service by the user or by any Third party'.The user alone will be responsible for the way he uses the service. The State of Israel will not be held responsibleFor any damage causedTo the user or to any third party as a direct or indirect result of the use of the service, including damage Caused by the use of software applications downloaded directly through the service or activated as a result of the use In the service, including applicationsActive-X, JavaScript, Java.For the purposes of this section, 'State of Israel' means, including its employees And its representatives.pay attentionA: In case of conflict or failure-Match between information published in the database and what appears in publications The written form of the State of Israel, only the wording and content appearing in such official publications will be considered As true. The firm will not be liable for any liability or liability of any kind for such non-compliance.",
+        "size": 0,
+        "urls": [
+            "https://github.com/lawrennd/datasets_mirror/raw/main/hospitalized_covid/"
+        ],
+        "original_urls": []
     },
     "kepler_telescope_base": {
         "citation": "Data from Kepler space mission used by David Hogg and Kate Storey-Fisher for their NeurIPS tutorial https://dwh.gg/NeurIPSastro1",
@@ -480,7 +482,7 @@
         "original_urls": []
     },
     "kalinka09_mel": {
-        "citation": "Alex T. Kalinka, Karolina M. Varga, Dave T. Gerrard, Stephan Preibisch, David L. Corcoran, Julia Jarrells, Uwe Ohler, Casey M. Bergman and Pavel Tomancak. Gene expression divergence recapitulates the developmental hourglass model. Nature 468, 811–814 (09 December 2010). doi:10.1038/nature09634",
+        "citation": "Alex T. Kalinka, Karolina M. Varga, Dave T. Gerrard, Stephan Preibisch, David L. Corcoran, Julia Jarrells, Uwe Ohler, Casey M. Bergman and Pavel Tomancak. Gene expression divergence recapitulates the developmental hourglass model. Nature 468, 811\u2013814 (09 December 2010). doi:10.1038/nature09634",
         "details": "D. melanogaster subset of the Kalinka et al. (2010) developmental hourglass time series: 3590 genes measured across 56 arrays in 8 uneven replicates at 2-hour developmental time points. Packaged historically by James Hensman for SheffieldML compbio notebooks; Melanogaster rows only from the multi-species experiment. ArrayExpress E-MTAB-404.",
         "files": [
             [
@@ -518,8 +520,8 @@
         "details": "MovieLens data sets were collected by the GroupLens Research Project at the University of Minnesota.\n\nThis data set consists of:\n* 100,000 ratings (1-5) from 943 users on 1682 movies. \n* Each user has rated at least 20 movies. \n        * Simple demographic info for the users (age, gender, occupation, zip)\n\nThe data was collected through the MovieLens web site (movielens.umn.edu) during the seven-month period from September 19th, 1997 through April 22nd, 1998. This data has been cleaned up - users who had less than 20 ratings or did not have complete demographic information were removed from this data set.",
         "files": [
             [
-                "ml-100k.zip", 
-		"ml-100k-README.txt"
+                "ml-100k.zip",
+                "ml-100k-README.txt"
             ]
         ],
         "license": "Neither the University of Minnesota nor any of the researchers involved can guarantee the correctness of the data, its suitability for any particular purpose, or the validity of results based on the use of the data set.  The data set may be used for any research purposes under the following conditions:\n\n     * The user may not state or imply any endorsement from the\n       University of Minnesota or the GroupLens Research Group.\n\n     * The user must acknowledge the use of the data set in\n       publications resulting from the use of the data set, and must\n       send us an electronic or paper copy of those publications.\n\n     * The user may not redistribute the data without separate\n       permission.\n\n     * The user may not use this information for any commercial or\n       revenue-bearing purposes without first obtaining permission\n       from a faculty member of the GroupLens Research Project at the\n       University of Minnesota.\n\nIf you have any further questions or comments, please contact GroupLens <grouplens-info@cs.umn.edu>.",
@@ -543,21 +545,21 @@
         ]
     },
     "nigeria_nmis_facility_database": {
-	"citation": "Nigeria NMIS facility database (2014), the Office of the Senior Special Assistant to the President on the Millennium Development Goals (OSSAP-MDGs) & Columbia University",
-	"details": "Nigeria - NMIS health facility data (2014) The Nigeria MDG (Millennium Development Goals) Information System – NMIS health facility data is collected by the Office of the Senior Special Assistant to the President on the Millennium Development Goals (OSSAP-MDGs) in partner with the Sustainable Engineering Lab at Columbia University. A rigorous, geo-referenced baseline facility inventory across Nigeria is created spanning from 2009 to 2011 with an additional survey effort to increase coverage in 2014, to build Nigeria’s first nation-wide inventory of health facility. The database includes 34,139 health facilities info in Nigeria.\n\nThe goal of this database is to make the data collected available to planners, government officials, and the public, to be used to make strategic decisions for planning relevant interventions.\n\nFor data inquiry, please contact Ms. Funlola Osinupebi, Performance Monitoring & Communications, Advisory Power Team, Office of the Vice President at funlola.osinupebi@aptovp.org\n\nTo learn more, please visit http://csd.columbia.edu/2014/03/10/the-nigeria-mdg-information-system-nmis-takes-open-data-further/",
-	"files": [
-	    [
-		"healthmopupandbaselinenmisfacility.csv"
-	    ]
-	],
-	"license": "",
-	"size": 11136562,
-	"urls": [
-	    "https://github.com/lawrennd/datasets_mirror/raw/main/nigeria_nmis/"
-	],
-	"original_urls": [
-	    "https://energydata.info/dataset/f85d1796-e7f2-4630-be84-79420174e3bd/resource/6e640a13-cab4-457b-b9e6-0336051bac27/download/"
-	]
+        "citation": "Nigeria NMIS facility database (2014), the Office of the Senior Special Assistant to the President on the Millennium Development Goals (OSSAP-MDGs) & Columbia University",
+        "details": "Nigeria - NMIS health facility data (2014) The Nigeria MDG (Millennium Development Goals) Information System \u2013 NMIS health facility data is collected by the Office of the Senior Special Assistant to the President on the Millennium Development Goals (OSSAP-MDGs) in partner with the Sustainable Engineering Lab at Columbia University. A rigorous, geo-referenced baseline facility inventory across Nigeria is created spanning from 2009 to 2011 with an additional survey effort to increase coverage in 2014, to build Nigeria\u2019s first nation-wide inventory of health facility. The database includes 34,139 health facilities info in Nigeria.\n\nThe goal of this database is to make the data collected available to planners, government officials, and the public, to be used to make strategic decisions for planning relevant interventions.\n\nFor data inquiry, please contact Ms. Funlola Osinupebi, Performance Monitoring & Communications, Advisory Power Team, Office of the Vice President at funlola.osinupebi@aptovp.org\n\nTo learn more, please visit http://csd.columbia.edu/2014/03/10/the-nigeria-mdg-information-system-nmis-takes-open-data-further/",
+        "files": [
+            [
+                "healthmopupandbaselinenmisfacility.csv"
+            ]
+        ],
+        "license": "",
+        "size": 11136562,
+        "urls": [
+            "https://github.com/lawrennd/datasets_mirror/raw/main/nigeria_nmis/"
+        ],
+        "original_urls": [
+            "https://energydata.info/dataset/f85d1796-e7f2-4630-be84-79420174e3bd/resource/6e640a13-cab4-457b-b9e6-0336051bac27/download/"
+        ]
     },
     "olivetti_faces": {
         "citation": "Ferdinando Samaria and Andy Harter, Parameterisation of a Stochastic Model for Human Face Identification. Proceedings of 2nd IEEE Workshop on Applications of Computer Vision, Sarasota FL, December 1994",
@@ -673,7 +675,7 @@
     },
     "nigerian_administrative_zones": {
         "citation": "Nigeria - Subnational Administrative Boundaries. February 23, 2017. Office for the Surveyor General of the Federation of Nigeria (OSGOF), Ehealth, United Nations Cartographic Section (UNCS)",
-        "details": "The dataset represents the Common Operational Data (COD) for administrative boundaries of Nigeria. Each administrative unit contains the p-code and name. Admin COD datasets (Admin 0 – 2) for Nigeria are endorsed by the Office of the Surveyor General of the Federal Republic of Nigeria (OSGOF) and the IMWG Feb 2017. See metadata for description of methodology for admin level 3 and the cleaning and processing performed by ITOS. Levels 0 - 3 are polygonal administrative units, Level 3 only covers Adamawa, Borno and Yobe States and are for operational purposes only.\n\n A senatorial district shapefile is also included. Senatorial districts respect administrative level 1 (state) but are not reflected in the gazetteer, geodatabase, or live services.\n\n Vetting and live service provision by [Information Technology Outreach Services (ITOS)](https://cviog.uga.edu/international-center/) with funding from USAID.\n\n The administrative level 0-2 and senatorial district boundaries are suitable for database or GIS linkage to the [Nigeria 2016 Population Data tables](https://data.humdata.org/dataset/nigeria-2016-population-data).\n\n A topojson generalized version of administrative level 3 is also provided.\n\n REVISION HISTORY 14 February 2020: Topojson generalized administrative level 3 resource added",
+        "details": "The dataset represents the Common Operational Data (COD) for administrative boundaries of Nigeria. Each administrative unit contains the p-code and name. Admin COD datasets (Admin 0 \u2013 2) for Nigeria are endorsed by the Office of the Surveyor General of the Federal Republic of Nigeria (OSGOF) and the IMWG Feb 2017. See metadata for description of methodology for admin level 3 and the cleaning and processing performed by ITOS. Levels 0 - 3 are polygonal administrative units, Level 3 only covers Adamawa, Borno and Yobe States and are for operational purposes only.\n\n A senatorial district shapefile is also included. Senatorial districts respect administrative level 1 (state) but are not reflected in the gazetteer, geodatabase, or live services.\n\n Vetting and live service provision by [Information Technology Outreach Services (ITOS)](https://cviog.uga.edu/international-center/) with funding from USAID.\n\n The administrative level 0-2 and senatorial district boundaries are suitable for database or GIS linkage to the [Nigeria 2016 Population Data tables](https://data.humdata.org/dataset/nigeria-2016-population-data).\n\n A topojson generalized version of administrative level 3 is also provided.\n\n REVISION HISTORY 14 February 2020: Topojson generalized administrative level 3 resource added",
         "files": [
             [
                 "nga_admbnda_osgof_eha_itos.gdb.zip"
@@ -688,9 +690,9 @@
             "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/0bc2f7bb-9ff6-40db-a569-1989b8ffd3bc/download/"
         ]
     },
-   "nigerian_covid": {
+    "nigerian_covid": {
         "citation": "Coronavirus COVID-19 (2019-nCoV) Data Repository for Africa. Vukosi Marivarte, Elaine Nsoesie and Consortium for African COVID-19 Data. Available on: <https://github.com/dsfsi/covid19africa>.",
-        "details": "The purpose of this repository is to collate data on the ongoing coronavirus pandemic in Africa. Our goal is to record detailed information on each reported case in every African country. We want to build a line list – a table summarizing information about people who are infected, dead, or recovered. The table for each African country would include demographic, location, and symptom (where available) information for each reported case. The data will be obtained from official sources (e.g., WHO, departments of health, CDC etc.) and unofficial sources (e.g., news). Such a dataset has many uses, including studying the spread of COVID-19 across Africa and assessing similarities and differences to what’s being observed in other regions of the world.\n\nData is taken from:\n\n* [WHO Situational Reports](https://www.who.int/emergencies/diseases/novel-coronavirus-2019/situation-reports)\n* [WHO Africa Dashboard](https://www.afro.who.int/health-topics/coronavirus-covid-19)\n* [beoutbreakprepared/nCoV2019](https://github.com/beoutbreakprepared/nCoV2019/tree/master/bulletins_sitreps)\n* [JHU CSE](https://data.humdata.org/dataset/novel-coronavirus-2019-ncov-cases)\n* Nigeria Center for Disease Control [Main Site](http://covid19.ncdc.gov.ng/), [Twitter](https://twitter.com/NCDCgov)\n* Twitter: [@Chikwe_I](https://twitter.com/Chikwe_I), [@NCDCgov](https://twitter.com/NCDCgov), [@Fmohnigeria](https://twitter.com/Fmohnigeria)",
+        "details": "The purpose of this repository is to collate data on the ongoing coronavirus pandemic in Africa. Our goal is to record detailed information on each reported case in every African country. We want to build a line list \u2013 a table summarizing information about people who are infected, dead, or recovered. The table for each African country would include demographic, location, and symptom (where available) information for each reported case. The data will be obtained from official sources (e.g., WHO, departments of health, CDC etc.) and unofficial sources (e.g., news). Such a dataset has many uses, including studying the spread of COVID-19 across Africa and assessing similarities and differences to what\u2019s being observed in other regions of the world.\n\nData is taken from:\n\n* [WHO Situational Reports](https://www.who.int/emergencies/diseases/novel-coronavirus-2019/situation-reports)\n* [WHO Africa Dashboard](https://www.afro.who.int/health-topics/coronavirus-covid-19)\n* [beoutbreakprepared/nCoV2019](https://github.com/beoutbreakprepared/nCoV2019/tree/master/bulletins_sitreps)\n* [JHU CSE](https://data.humdata.org/dataset/novel-coronavirus-2019-ncov-cases)\n* Nigeria Center for Disease Control [Main Site](http://covid19.ncdc.gov.ng/), [Twitter](https://twitter.com/NCDCgov)\n* Twitter: [@Chikwe_I](https://twitter.com/Chikwe_I), [@NCDCgov](https://twitter.com/NCDCgov), [@Fmohnigeria](https://twitter.com/Fmohnigeria)",
         "files": [
             [
                 "line-list-nigeria.csv"
@@ -704,7 +706,7 @@
     },
     "nigeria_nmis": {
         "citation": " Nigeria NMIS facility database (2014), the Office of the Senior Special Assistant to the President on the Millennium Development Goals (OSSAP-MDGs) & Columbia University",
-        "details": "The Nigeria MDG (Millennium Development Goals) Information System – NMIS health facility data is collected by the Office of the Senior Special Assistant to the President on the Millennium Development Goals (OSSAP-MDGs) in partner with the Sustainable Engineering Lab at Columbia University. A rigorous, geo-referenced baseline facility inventory across Nigeria is created spanning from 2009 to 2011 with an additional survey effort to increase coverage in 2014, to build Nigeria’s first nation-wide inventory of health facility. The database includes 34,139 health facilities info in Nigeria.\n\n The goal of this database is to make the data collected available to planners, government officials, and the public, to be used to make strategic decisions for planning relevant interventions.\n\n For data inquiry, please contact Ms. Funlola Osinupebi, Performance Monitoring & Communications, Advisory Power Team, Office of the Vice President at funlola.osinupebi@aptovp.org\n\n To learn more, please visit <http://csd.columbia.edu/2014/03/10/the-nigeria-mdg-information-system-nmis-takes-open-data-further/>",
+        "details": "The Nigeria MDG (Millennium Development Goals) Information System \u2013 NMIS health facility data is collected by the Office of the Senior Special Assistant to the President on the Millennium Development Goals (OSSAP-MDGs) in partner with the Sustainable Engineering Lab at Columbia University. A rigorous, geo-referenced baseline facility inventory across Nigeria is created spanning from 2009 to 2011 with an additional survey effort to increase coverage in 2014, to build Nigeria\u2019s first nation-wide inventory of health facility. The database includes 34,139 health facilities info in Nigeria.\n\n The goal of this database is to make the data collected available to planners, government officials, and the public, to be used to make strategic decisions for planning relevant interventions.\n\n For data inquiry, please contact Ms. Funlola Osinupebi, Performance Monitoring & Communications, Advisory Power Team, Office of the Vice President at funlola.osinupebi@aptovp.org\n\n To learn more, please visit <http://csd.columbia.edu/2014/03/10/the-nigeria-mdg-information-system-nmis-takes-open-data-further/>",
         "files": [
             [
                 "healthmopupandbaselinenmisfacility.csv"
@@ -719,7 +721,7 @@
             "https://energydata.info/dataset/f85d1796-e7f2-4630-be84-79420174e3bd/resource/6e640a13-cab4-457b-b9e6-0336051bac27/download/"
         ]
     },
-   "nigerian_population": {
+    "nigerian_population": {
         "citation": "Nigeria - Subnational Population Statistics by administrative level 1 and 2. A projection based on the 2006 Census conducted by the National Population Commission of Nigeria. Available from The Humanitarian Data Exchange http://data.humdata.org",
         "details": "Projection of administrative level 1 population statistics in Nigeria based on 2006 Census conducted by the National Population Commission (NPC) of Nigeria. Available from https://data.humdata.org/dataset/nigeria-2016-population-data",
         "files": [
@@ -826,7 +828,7 @@
     "guo_qpcr_2010": {
         "citation": "Guoji Guo, Mikael Huss, Guo Qing Tong, Chaoyang Wang, Li Li Sun, Neil D. Clarke, Paul Robson, Resolution of Cell Fate Decisions Revealed by Single-Cell Gene Expression Analysis from Zygote to Blastocyst, Developmental Cell, Volume 18, Issue 4, 20 April 2010, Pages 675-685, ISSN 1534-5807, http://dx.doi.org/10.1016/j.devcel.2010.02.012. (http://www.sciencedirect.com/science/article/pii/S1534580710001103) Keywords: DEVBIO",
         "details": "qPCR TaqMan array single cell experiment in mouse. The data is taken from the early stages of development when the Blastocyst is forming. At the 32 cell stage the data is already separated into the trophectoderm (TE) which goes onto form the placenta and the inner cellular mass (ICM). The ICM further differentiates into the epiblast (EPI)---which gives rise to the endoderm, mesoderm and ectoderm---and the primitive endoderm (PE) which develops into the amniotic sack. Guo et al selected 48 genes for expression measurement. They labelled the resulting cells and their labels are included as an aide to visualization. Normalization was done as described in the publication's methods section.",
-        "normalization": "\"All Ct values (Tables S4 and S5) obtained from the BioMark System were con- verted into relative expression levels by subtracting the values from the assumed baseline value of 28. Cells with low or absent endogenous control gene expression levels were removed from analysis ( 10%). The resulting values were at times normalized to the endogenous control by subtracting, for each cell, the average of its Actb and Gapdh expression levels. As the Ct scale is logarithmic (a difference of one Ct corresponds to a doubling of measured transcript), a subtraction of the average of two genes on this scale corresponds to taking the geometric mean on a linear scale. Data shown in Figures 1A–1C, 2A, 3A, 3B, 4A, 5A, and 5D have been normalized against endogenous controls\". We additionally standardize the data gene-by-gene N(0, 1) for each gene across cells.",
+        "normalization": "\"All Ct values (Tables S4 and S5) obtained from the BioMark System were con- verted into relative expression levels by subtracting the values from the assumed baseline value of 28. Cells with low or absent endogenous control gene expression levels were removed from analysis ( 10%). The resulting values were at times normalized to the endogenous control by subtracting, for each cell, the average of its Actb and Gapdh expression levels. As the Ct scale is logarithmic (a difference of one Ct corresponds to a doubling of measured transcript), a subtraction of the average of two genes on this scale corresponds to taking the geometric mean on a linear scale. Data shown in Figures 1A\u20131C, 2A, 3A, 3B, 4A, 5A, and 5D have been normalized against endogenous controls\". We additionally standardize the data gene-by-gene N(0, 1) for each gene across cells.",
         "files": [
             [
                 "guo_qpcr.csv"
@@ -908,7 +910,7 @@
         "original_urls": []
     },
     "leukemia": {
-        "citation": "Henderson, R., Shimakura, S., and Gorst, D. (2002).  Modeling spatial variation in leukemia survival data. Journal of the American Statistical Association, 97:965–972",
+        "citation": "Henderson, R., Shimakura, S., and Gorst, D. (2002).  Modeling spatial variation in leukemia survival data. Journal of the American Statistical Association, 97:965\u2013972",
         "details": "Dataset of leukemia survivals, data consists of:\n 'time', 'censoring', 'xcoord', 'ycoord', 'age', 'sex', 'white blood cell count', 'townsend deprivation index', 'district'",
         "files": [
             [

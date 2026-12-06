@@ -146,7 +146,7 @@ datasets:
   license: null
   size: 1674161
   urls:
-    - http://jura.wi.mit.edu/young_public/regulatory_network/
+    - https://github.com/lawrennd/datasets_mirror/raw/main/lee_yeast_ChIP/
 - name: east_timor
   citation: >-
     Packaged for GPSS / GPy teaching labs by Max Zwiessele (historical host:
