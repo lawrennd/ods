@@ -52,6 +52,8 @@ dataset_dimension_skip = {
     "f1_2011_practice_qualifying",
     # Covered by pods/testing/test_kalinka09_mel.py.
     "kalinka09_mel",
+    # Covered by pods/testing/test_barenco_p53.py.
+    "barenco_p53",
 }
 
 

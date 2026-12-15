@@ -1037,6 +1037,75 @@ def kalinka09_mel(data_set="kalinka09_mel", normalize=False):
     )
 
 
+def barenco_p53(data_set="barenco_p53", pool_replicates=False):
+    """Barenco et al. (2006) p53 targets (MAS5 five-gene extract).
+
+    Returns the five Affymetrix U133A probes used in SheffieldML gpsim and the
+    NIPS 2008 transcriptional-regulation experiment, taken from ArrayExpress
+    E-MEXP-549 processed MAS5 signals and scaled so each gene column has
+    sample standard deviation 1 (same convention as
+    ``gpsimLoadBarencoMASData``).
+
+    Default layout matches gpsim: ``Y`` is ``(21, 5)`` with replicates stacked
+    as ARP1, ARP2, ARP3 (7 times each). Set ``pool_replicates=True`` to return
+    the mean across replicates at each time (``Y`` shape ``(7, 5)``) with the
+    across-replicate sample variance in ``Yvar``.
+    """
+    if not access.data_available(data_set):
+        access.download_data(data_set)
+
+    dir_path = os.path.join(access.DATAPATH, data_set)
+    Y = np.loadtxt(os.path.join(dir_path, "Y.csv"), delimiter=",")
+    Yvar = np.loadtxt(os.path.join(dir_path, "Yvar.csv"), delimiter=",")
+    times = np.loadtxt(os.path.join(dir_path, "times.csv"), delimiter=",")
+    scale = np.loadtxt(os.path.join(dir_path, "scale.csv"), delimiter=",")
+    gene_table = np.loadtxt(
+        os.path.join(dir_path, "genes.csv"),
+        delimiter=",",
+        dtype=str,
+        skiprows=1,
+    )
+    probes = gene_table[:, 0]
+    gene_names = gene_table[:, 1]
+    replicates = np.repeat(np.arange(1, 4), 7)
+
+    Y_reps = [Y[0:7], Y[7:14], Y[14:21]]
+    Yvar_reps = [Yvar[0:7], Yvar[7:14], Yvar[14:21]]
+
+    if pool_replicates:
+        Y_out = np.mean(np.stack(Y_reps, axis=0), axis=0)
+        Yvar_out = Yvar_reps[0].copy()
+        X = times[:, None]
+        replicates_out = None
+    else:
+        Y_out = Y
+        Yvar_out = Yvar
+        X = np.column_stack((np.tile(times, 3), replicates))
+        replicates_out = replicates
+
+    return access.data_details_return(
+        {
+            "Y": Y_out,
+            "Yvar": Yvar_out,
+            "Y_reps": Y_reps,
+            "Yvar_reps": Yvar_reps,
+            "X": X,
+            "times": times,
+            "scale": scale,
+            "probes": probes,
+            "gene_names": gene_names,
+            "replicates": replicates_out,
+            "p21_index": 3,
+            "info": (
+                "Barenco et al. (2006) p53 five-gene MAS5 extract "
+                "(ArrayExpress E-MEXP-549); gpsim MAS scaling. "
+                "Variances are across-replicate; PUMA/mmgMOS not included."
+            ),
+        },
+        data_set,
+    )
+
+
 def drosophila_protein(data_set="drosophila_protein"):
     if not access.data_available(data_set):
         access.download_data(data_set)
