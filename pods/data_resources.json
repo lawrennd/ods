@@ -1033,5 +1033,30 @@
             "https://cdn.netbiol.org/tflink/download_files/TFLink_Mus_musculus_interactions_All_simpleFormat_v1.0.tsv.gz",
             "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL1nnn/GPL1261/annot/GPL1261.annot.gz"
         ]
+    },
+    "barenco_p53": {
+        "citation": "M. Barenco, D. Tomescu, D. Brewer, R. Callard, J. Stark, M. Hubank. Ranked prediction of p53 targets using hidden variable dynamic modeling. Genome Biology 7:R25 (2006). doi:10.1186/gb-2006-7-3-r25",
+        "details": "Five Affymetrix U133A probes used in SheffieldML gpsim / NIPS 2008 transcriptional-regulation demos (DDB2, BIK, TNFRSF10b, CIp1/p21, SESN1), extracted from ArrayExpress E-MEXP-549 MAS5 processed matrix. Times 0\u201312 h after 5 Gy irradiation; three independent replicates (ARP1\u20133). Scaled so each gene column has sample std 1 (gpsimLoadBarencoMASData convention). Observation variances are across-replicate sample variances (CHP has no SE). PUMA/mmgMOS tables are not included (never committed to public gpsim).",
+        "files": [
+            [
+                "barenco_p53_mas5.csv",
+                "Y.csv",
+                "Yvar.csv",
+                "genes.csv",
+                "times.csv",
+                "scale.csv",
+                "README.md"
+            ]
+        ],
+        "license": "Source article CC BY 2.0. ArrayExpress E-MEXP-549 public; cite Barenco et al.",
+        "size": 8933,
+        "urls": [
+            "https://github.com/lawrennd/datasets_mirror/raw/main/barenco_p53/"
+        ],
+        "original_urls": [
+            "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MEXP-549",
+            "https://ftp.ebi.ac.uk/pub/databases/microarray/data/experiment/MEXP/E-MEXP-549/E-MEXP-549.processed.1.zip",
+            "https://github.com/SheffieldML/gpsim"
+        ]
     }
 }
