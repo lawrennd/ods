@@ -35,5 +35,8 @@ all-lap CSVs on datasets_mirror) are available as
 
 ## Release Notes
 
+Changes from 0.1.20 onwards are in [CHANGELOG.md](CHANGELOG.md). A PR that
+changes behaviour adds a line under **Unreleased** with its PR number.
+
 Note that from version 0.0.32-alpha non-data set loading functionality has been moved to other packages. Check [`goggles`](https://github.com/lawrennd/goggles), [`assessor`](https://github.com/lawrennd/assessor) and [`notutils`](https://github.com/lawrennd/notutils).
 
