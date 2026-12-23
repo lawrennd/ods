@@ -4,8 +4,10 @@ from __future__ import absolute_import
 import mock
 import numpy as np
 import pods
+import pytest
 
 
+@pytest.mark.network
 def test_east_timor_load_and_shape():
     """east_timor downloads from the mirror and returns X, Y, polygons."""
     pods.access.clear_cache("east_timor")

@@ -23,6 +23,7 @@ fake_url = "http://pandemonium.sinclair.spectrum.absolute.blast.google.gobsmacka
 bogus_file = "http://www.bbc.co.uk/bogus_file.html"
 
 
+@pytest.mark.network
 def test_download_url():
     """access_tests: Test downloading of a URL."""
 
@@ -58,6 +59,7 @@ import unittest
 
 
 class AccessTests(unittest.TestCase):
+    @pytest.mark.network
     def test_download_url(self):
         """access_tests: Test the download url"""
         # Use a stable root file so this does not break when pods/*.py change on a PR.

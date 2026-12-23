@@ -134,10 +134,11 @@ for dataset in dataset_test:
     _fn.__doc__ = (
         f"datasets_tests: Test function pods.datasets.{dataset['dataset_name']}"
     )
-    globals()[_name] = _fn
+    globals()[_name] = pytest.mark.network(_fn)
 del _name, _fn, dataset
 
 
+@pytest.mark.network
 def test_pmlr_dimensions_single_volume():
     """Smoke-test pmlr with one volume (not volumes='all')."""
     with mock.patch("builtins.input", return_value="Y"):
@@ -178,6 +179,7 @@ class DatasetsTests(unittest.TestCase):
             pods.access.clear_cache(dataset_name)
             self.assertFalse(pods.access.data_available(dataset_name))
 
+    @pytest.mark.network
     def test_data_downloads(self):
         """datasets_tests: Test the data download."""
         for dataset_name in dataset_selection:

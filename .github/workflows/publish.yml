@@ -1,16 +1,26 @@
 name: Publish to PyPI
+# CIP-0008: test and build on every trigger; publish only on a published
+# release, from the `release` environment (v* tags only), uploading exactly
+# the files the build job produced. Tests that download from remote hosts
+# (marker `network`) are not run here, so an outage cannot block a release.
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "none: test and build only; testpypi: also upload to TestPyPI"
+        type: choice
+        options: [none, testpypi]
+        default: none
+
+permissions:
+  contents: read
 
 jobs:
-  publish:
+  test:
     runs-on: ubuntu-latest
-    environment: release
-    permissions:
-      contents: read
-      id-token: write  # Trusted Publishing (OIDC)
     steps:
     - uses: actions/checkout@v4
 
@@ -23,31 +33,93 @@ jobs:
     - name: Install dependencies
       run: uv sync --frozen --group dev --all-extras
 
-    - name: Run tests
-      run: uv run pytest --cov=pods --cov-report=xml
+    - name: Run offline tests
+      run: uv run pytest -m "not network"
 
-    - name: Check version matches release tag
-      run: |
-        RELEASE_VERSION=${GITHUB_REF#refs/tags/v}
-        PROJECT_VERSION=$(uv version --short)
-        if [ "$RELEASE_VERSION" != "$PROJECT_VERSION" ]; then
-          echo "Error: Release version $RELEASE_VERSION doesn't match project version $PROJECT_VERSION"
-          exit 1
-        fi
-        echo "Version check passed: $RELEASE_VERSION"
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
 
-    - name: Build package
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
+      with:
+        python-version: "3.11"
+
+    - name: Build sdist and wheel
       run: uv build
 
-    - name: Publish to PyPI
-      env:
-        # Fallback if Trusted Publishing is not configured on PyPI.
-        # Prefer OIDC (id-token: write + environment: release).
-        UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
-      run: uv publish
+    - name: Check the sdist unpacks and the wheel installs
+      run: |
+        ls -l dist
+        for f in dist/*.tar.gz; do tar -tzf "$f" > /dev/null; done
+        uv venv /tmp/wheel-check
+        uv pip install --python /tmp/wheel-check/bin/python dist/*.whl
+        /tmp/wheel-check/bin/python -c "import pods, pods.datasets"
 
     - name: Upload build artifacts
       uses: actions/upload-artifact@v4
       with:
         name: dist
         path: dist/
+        if-no-files-found: error
+
+  publish-testpypi:
+    needs: [test, build]
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'testpypi'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+    - name: Download build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: dist
+        path: dist
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
+
+    - name: Publish to TestPyPI
+      run: uv publish --publish-url https://test.pypi.org/legacy/ --trusted-publishing always
+
+  publish:
+    needs: [test, build]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Check release tag matches project version
+      run: |
+        TAG="${GITHUB_REF_NAME#v}"
+        PROJECT=$(python3 -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+        echo "tag=${TAG} project=${PROJECT}"
+        test "${TAG}" = "${PROJECT}"
+
+    - name: Download build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: dist
+        path: dist
+
+    - name: Check artifacts carry the release version
+      run: |
+        TAG="${GITHUB_REF_NAME#v}"
+        ls -l dist
+        test -f "dist/pods-${TAG}.tar.gz"
+        ls dist/pods-${TAG}-*.whl
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
+
+    - name: Publish to PyPI
+      env:
+        # Remove once a release has uploaded through Trusted Publishing (CIP-0008).
+        UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+      run: uv publish

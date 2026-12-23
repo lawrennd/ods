@@ -51,6 +51,7 @@ def test_barenco_p53_catalogue_points_at_mirror():
     assert "Barenco" in (resource.get("citation") or "")
 
 
+@pytest.mark.network
 def test_barenco_p53_load_and_shape(barenco_datapath):
     if pods.access.data_available("barenco_p53"):
         with mock.patch.object(
