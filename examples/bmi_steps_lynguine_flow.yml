@@ -1,24 +1,35 @@
-# ods CIP-0003 demo: catalogue first, then named dataset (bmi_steps).
-# Requires lynguine with CIP-0009 materialise + remote.type: data_resources
-# (see lawrennd/lynguine#76).
+# ods CIP-0003 demo: catalogue first, then a named dataset (bmi_steps).
 #
-# Stage A — materialise the pods catalogue onto disk.
-# Stage B — expand bmi_steps from that local catalogue, then read CSV.
-
-cache:
-  type: json
-  filename: data_resources.json
-  directory: .lynguine-cache/pods-catalogue
-  remote:
-    type: url
-    url: https://raw.githubusercontent.com/lawrennd/ods/main/pods/data_resources.json
+# Needs a lynguine version with the two-stage remote.catalogue block. At the
+# time of writing that is lynguine main, not the 0.1.2 release on PyPI.
+#
+# Run from this directory:
+#
+#   from lynguine.config.interface import Interface
+#   from lynguine.assess.data import CustomDataFrame
+#   interface = Interface.from_file(user_file="bmi_steps_lynguine_flow.yml", directory=".")
+#   data = CustomDataFrame.from_flow(interface)
+#
+# You are asked to confirm the download the first time. Files are then kept in
+# .lynguine-cache next to this file.
 
 input:
   type: csv
   filename: steps-bmi-data.csv
   directory: .lynguine-cache/bmi_steps
   header: 0
+  # The data has no key column, so number the rows.
+  index:
+    type: row_number
   remote:
     type: data_resources
-    catalogue: .lynguine-cache/pods-catalogue/data_resources.json
     name: bmi_steps
+    # Stage A: put the pods catalogue on disk.
+    catalogue:
+      directory: .lynguine-cache/pods-catalogue
+      filename: data_resources.json
+      remote:
+        type: url
+        url: https://raw.githubusercontent.com/lawrennd/ods/main/pods/data_resources.json
+    # Stage B: the files listed for bmi_steps are then fetched into the
+    # directory above and read as CSV.
