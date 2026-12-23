@@ -4,9 +4,9 @@ title: "Scheduled weekly full pmlr volumes=all download check"
 status: "Proposed"
 priority: "Medium"
 created: "2026-11-08"
-last_updated: "2026-11-08"
+last_updated: "2026-12-23"
 category: "infrastructure"
-related_cips: []
+related_cips: ["0008"]
 owner: "Neil D. Lawrence"
 dependencies: []
 tags:
@@ -73,3 +73,11 @@ version.
 ### 2026-11-08
 
 Task created (Proposed) on `main` after ods#7 merge.
+
+## Progress Updates
+
+### 2026-12-23
+
+Folded into `2026-12-23_cip0008-release-validation-workflow`, which adds the
+scheduled `release-validation.yml` and carries the full `pmlr(volumes="all")`
+sweep. Close this task when that one lands.
