@@ -53,6 +53,7 @@ def test_kalinka09_mel_catalogue_points_at_mirror():
     assert "Kalinka" in (resource.get("citation") or "")
 
 
+@pytest.mark.network
 def test_kalinka09_mel_load_and_shape(kalinka_datapath):
     """Load from local seed when available; otherwise download from mirror."""
     if pods.access.data_available("kalinka09_mel"):
@@ -73,6 +74,7 @@ def test_kalinka09_mel_load_and_shape(kalinka_datapath):
     assert "Kalinka" in (data.get("citation") or "")
 
 
+@pytest.mark.network
 def test_kalinka09_mel_normalize_mean_centres_genes(kalinka_datapath):
     if pods.access.data_available("kalinka09_mel"):
         with mock.patch.object(
