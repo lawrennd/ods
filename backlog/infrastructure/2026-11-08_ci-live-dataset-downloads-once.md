@@ -1,12 +1,12 @@
 ---
 id: "2026-11-08_ci-live-dataset-downloads-once"
 title: "CI: run live dataset URL downloads on one Python only"
-status: "Proposed"
+status: "Completed"
 priority: "High"
 created: "2026-11-08"
-last_updated: "2026-11-08"
+last_updated: "2026-12-23"
 category: "infrastructure"
-related_cips: []
+related_cips: ["0008"]
 owner: "Neil D. Lawrence"
 dependencies: []
 tags:
@@ -40,12 +40,12 @@ cell only.
 
 ## Acceptance Criteria
 
-- [ ] Live `pods/testing/datasets_tests` dimension downloads run on
+- [x] Live `pods/testing/datasets_tests` dimension downloads run on
       **one** CI Python version only (document which, e.g. 3.12)
-- [ ] Remaining matrix cells still run non-network / mocked tests (or an
+- [x] Remaining matrix cells still run non-network / mocked tests (or an
       explicit subset that does not re-fetch all datasets)
-- [ ] Workflow docs or comments state why live downloads are single-cell
-- [ ] PR / main CI no longer triple-fetches the full catalogue on every push
+- [x] Workflow docs or comments state why live downloads are single-cell
+- [x] PR / main CI no longer triple-fetches the full catalogue on every push
 
 ## Implementation Notes
 
@@ -73,3 +73,10 @@ cell only.
 ### 2026-11-08
 
 Task created (Proposed). To land on `main` with or after ods#7.
+
+### 2026-12-23
+
+Completed by ods#17: the `network` marker is registered and applied, `tests.yml`
+runs `pytest -m "not network"` on 3.10, 3.11 and 3.12, and the live tests run
+once on 3.12 as an informational job (`continue-on-error`). `publish.yml` also
+uses `-m "not network"`. Tracked under CIP-0008.
