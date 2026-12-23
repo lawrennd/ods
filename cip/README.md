@@ -42,6 +42,7 @@ Each CIP can have one of the following statuses:
 - [CIP-0005](./cip0005.md): 2011 F1 practice–qualifying dataset via datasets_mirror (In Progress)
 - [CIP-0006](./cip0006.md): Kalinka et al. (2010) D. melanogaster hourglass expression via datasets_mirror (Implemented)
 - [CIP-0007](./cip0007.md): Barenco et al. (2006) p53 five-gene extract via datasets_mirror (In Progress)
+- [CIP-0008](./cip0008.md): Release workflow aligned with GPy: changelog, staged publish, release validation (In Progress)
 - [CIP-0009](./cip0009.md): Pods 1.0.0: datasets as lynguine specifications (Proposed)
 
 ## Creating a Good CIP
