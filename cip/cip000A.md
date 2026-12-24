@@ -131,13 +131,24 @@ prefix to one or more mirror prefixes:
 The same entry goes in `data_resources.yml`.
 
 `download_data` gains a small helper that, for each file, tries the primary
-URL and, if `download_url` raises (it raises `ValueError` for HTTP and URL
-errors, and will for timeouts too), retries each mirror URL formed by
-replacing the matching prefix. It prints which mirror it used, deletes any
-partial file left by a failed attempt, and re-raises the primary error if
+URL and, if `download_url` raises (a `ValueError` for HTTP errors, URL errors
+and connection timeouts, or an `OSError` for a read that stalls part way),
+retries each mirror URL formed by replacing the matching prefix. It deletes
+any partial file left by a failed attempt, and re-raises the primary error if
 every mirror fails as well. The helper serves all three branches of
 `download_data` (`suffices`, `dirs` and plain), so any dataset can opt in by
 adding `mirrors`.
+
+**One timeout, not one per file.** Trying a dead primary first for every
+file would cost a full timeout each time: subject 35 alone has 34 files, so
+60 seconds each would take over half an hour. When a mirror serves a file
+after the primary failed, the helper remembers that primary prefix for the
+rest of the session, and later files try the mirror first, keeping the
+primary as the last resort in case the mirror lacks a file. A dead host
+therefore costs one timeout per session. The memory is a module-level set,
+`_demoted_prefixes`; a host that recovers mid-session is simply not used
+again until the next session, which is harmless because the mirror is a
+faithful copy.
 
 A prefix map is used rather than a parallel list because `cmu_mocap` copies
 `cmu_mocap_full` and rewrites `urls` to per-subject directories
@@ -197,6 +208,8 @@ Network-free unit tests, using a fake `urlopen`:
 - Primary and mirrors all fail: the primary's `ValueError` is raised and no
   partial file is left behind.
 - Primary succeeds: the mirror is never tried.
+- After one primary failure, later files go to the mirror first, and the
+  primary is still tried if the mirror lacks a file.
 - `cmu_urls_files` output for subject 35 maps to the expected mirror URLs.
 - `data_resources.json` and `data_resources.yml` agree on `mirrors`.
 
@@ -211,13 +224,13 @@ original hosts disappear, the purpose stated in datasets_mirror's README.
 
 ## Implementation Status
 
-- [ ] datasets_mirror: `cmu_mocap/subjects/{20,21,35,49}` and README
-  ([datasets_mirror#5](https://github.com/lawrennd/datasets_mirror/pull/5), open)
-- [ ] pods: `download_url` timeout
-- [ ] pods: mirror fallback in `download_data`
-- [ ] pods: `mirrors` on `cmu_mocap_full` (JSON and YAML)
-- [ ] Unit tests
-- [ ] CHANGELOG
+- [x] datasets_mirror: `cmu_mocap/subjects/{20,21,35,49}` and README
+  ([datasets_mirror#5](https://github.com/lawrennd/datasets_mirror/pull/5), merged)
+- [x] pods: `download_url` timeout
+- [x] pods: mirror fallback in `download_data`
+- [x] pods: `mirrors` on `cmu_mocap_full` (JSON and YAML)
+- [x] Unit tests
+- [x] CHANGELOG
 - [ ] mlatcl/gpss smoke notebooks 08 and 12 pass
 
 ## References

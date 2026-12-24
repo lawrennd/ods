@@ -1,7 +1,7 @@
 ---
 id: "2026-12-24_cip000A-datasets-mirror-cmu-mocap"
 title: "CIP-000A: Mirror CMU motion capture subjects 20, 21, 35 and 49 in datasets_mirror"
-status: "In Progress"
+status: "Completed"
 priority: "High"
 created: "2026-12-24"
 last_updated: "2026-12-24"
@@ -30,8 +30,8 @@ is a local pods cache populated from CMU in October 2021.
 - [x] `cmu_mocap/subjects/{20,21,35,49}/` holds the 42 files listed in CIP-000A
 - [x] Files are byte-identical to the cache (CRLF kept via `.gitattributes`)
 - [x] `cmu_mocap/README.md` gives the source, licence and acknowledgement
-- [ ] PR merged into datasets_mirror `main`
-- [ ] Every file is served by `https://github.com/lawrennd/datasets_mirror/raw/main/cmu_mocap/subjects/...`
+- [x] PR merged into datasets_mirror `main`
+- [x] Every file is served by `https://github.com/lawrennd/datasets_mirror/raw/main/cmu_mocap/subjects/...`
 
 ## Implementation Notes
 
@@ -50,3 +50,7 @@ Task created with In Progress status when CIP-000A was accepted.
 Opened [datasets_mirror#5](https://github.com/lawrennd/datasets_mirror/pull/5).
 Every blob matches the cache by `shasum`, and the branch raw URL for
 `35_01.amc` returns identical bytes.
+
+### 2026-12-24 (later)
+
+Merged. `raw/main` URLs return 200 for spot-checked files, and the pods fallback loads from them.

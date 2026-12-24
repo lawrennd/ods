@@ -68,10 +68,27 @@ def prompt_stdin(prompt):
         print("Your response was a " + choice)
         print("Please respond with 'yes', 'y' or 'no', 'n'")
 
+#: Seconds to wait on a connection before giving up. A host that has gone away
+#: otherwise stalls until the operating system gives up, which can take minutes.
+DEFAULT_DOWNLOAD_TIMEOUT = 60
+
+
 def download_url(
-        url, dir_name=".", save_name=None, store_directory=None, messages=True, suffix=""
+        url,
+        dir_name=".",
+        save_name=None,
+        store_directory=None,
+        messages=True,
+        suffix="",
+        timeout=DEFAULT_DOWNLOAD_TIMEOUT,
 ):
-    """Download a file from a url and save it to disk."""
+    """Download a file from a url and save it to disk.
+
+    :param timeout: seconds to wait for the connection, and for each read,
+        before raising a ValueError (or an OSError for a stalled read).
+    """
+    import socket
+
     if sys.version_info >= (3, 0):
         from urllib.parse import quote
         from urllib.request import urlopen
@@ -91,7 +108,16 @@ def download_url(
     if not os.path.exists(dir_name):
         os.makedirs(dir_name)
     try:
-        response = urlopen(url + suffix)
+        response = urlopen(url + suffix, timeout=timeout)
+    except socket.timeout:
+        raise ValueError(
+            "Tried url "
+            + url
+            + suffix
+            + " and received no response within "
+            + str(timeout)
+            + " seconds"
+        )
     except HTTPError as e:
         if not hasattr(e, "code"):
             raise
@@ -198,8 +224,80 @@ def data_details_return(data, data_set):
 
 
 
+def mirror_urls(url, mirrors):
+    """List the mirror URLs for a primary url.
+
+    :param url: the primary URL of a file.
+    :param mirrors: a dictionary mapping a primary URL prefix to a list of
+        mirror prefixes, as in the ``mirrors`` field of a data resource.
+    :returns: for each primary prefix that ``url`` starts with, the url with
+        that prefix replaced by each mirror prefix, in order.
+    """
+    found = []
+    for prefix, replacements in (mirrors or {}).items():
+        if url.startswith(prefix):
+            found.extend(replacement + url[len(prefix):] for replacement in replacements)
+    return found
+
+
+#: Primary URL prefixes that have failed in this session and then been
+#: served by a mirror. Later files under these prefixes try the mirror first,
+#: so a primary host that hangs costs one timeout rather than one per file.
+_demoted_prefixes = set()
+
+
+def _download_with_mirrors(dr, url, **kwargs):
+    """Download one file, trying the mirrors listed in ``dr`` if the primary fails.
+
+    The primary url is tried first. If it fails (a ``ValueError`` for HTTP and
+    connection errors and timeouts, or an ``OSError`` for a read that stalls
+    part way) each mirror is tried in turn, with any partial file removed
+    first. If a mirror succeeds, the primary's prefix is remembered and later
+    files try the mirror first, keeping the primary as the last resort. If
+    every source fails, the primary's error is raised, because that is the one
+    the user needs to know about.
+    """
+    mirrors = dr.get("mirrors")
+    alternatives = mirror_urls(url, mirrors)
+    if not alternatives:
+        return download_url(url=url, **kwargs)
+
+    prefixes = [prefix for prefix in mirrors if url.startswith(prefix)]
+    if any(prefix in _demoted_prefixes for prefix in prefixes):
+        candidates = alternatives + [url]
+    else:
+        candidates = [url] + alternatives
+
+    save_path = os.path.join(
+        kwargs.get("dir_name", "."),
+        kwargs.get("store_directory") or "",
+        kwargs.get("save_name") or url[url.rfind("/") + 1:],
+    )
+    existed = os.path.exists(save_path)
+    primary_error = None
+    for candidate in candidates:
+        try:
+            result = download_url(url=candidate, **kwargs)
+        except (ValueError, OSError) as error:
+            if candidate == url:
+                primary_error = error
+            print("Download failed (" + str(error) + ").")
+            if not existed and os.path.exists(save_path):
+                os.unlink(save_path)
+            continue
+        if candidate != url:
+            _demoted_prefixes.update(prefixes)
+        return result
+    raise primary_error
+
+
 def download_data(dataset_name=None, prompt=prompt_stdin):
-    """Check with the user that the are happy with terms and conditions for the data set, then download it."""
+    """Check with the user that the are happy with terms and conditions for the data set, then download it.
+
+    If the data resource has a ``mirrors`` field mapping a URL prefix to mirror
+    prefixes, a file that cannot be fetched from its primary URL is fetched
+    from the mirrors instead.
+    """
 
     dr = data_resources[dataset_name]
     if not authorize_download(dataset_name, prompt=prompt):
@@ -208,7 +306,8 @@ def download_data(dataset_name=None, prompt=prompt_stdin):
     if "suffices" in dr:
         for url, filenames, suffices in zip(dr["urls"], dr["files"], dr["suffices"]):
             for filename, suffix in zip(filenames, suffices):
-                download_url(
+                _download_with_mirrors(
+                    dr,
                     url=os.path.join(url, filename).replace(" ", "%20"),
                     dir_name = DATAPATH,
                     save_name = filename,
@@ -219,7 +318,8 @@ def download_data(dataset_name=None, prompt=prompt_stdin):
         for url, dirnames, filenames in zip(dr["urls"], dr["dirs"], dr["files"]):
             for filename, dirname in zip(filenames, dirnames):
                 print(filename, dirname)
-                download_url(
+                _download_with_mirrors(
+                    dr,
                     url=os.path.join(url, dirname, filename).replace(" ", "%20"),
                     dir_name=DATAPATH,
                     save_name = filename,
@@ -228,7 +328,8 @@ def download_data(dataset_name=None, prompt=prompt_stdin):
     else:
         for url, filenames in zip(dr["urls"], dr["files"]):
             for filename in filenames:
-                download_url(
+                _download_with_mirrors(
+                    dr,
                     url=os.path.join(url, filename).replace(" ", "%20"),
                     dir_name=DATAPATH,
                     save_name = filename,
