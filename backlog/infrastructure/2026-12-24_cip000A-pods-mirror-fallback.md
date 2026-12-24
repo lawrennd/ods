@@ -1,7 +1,7 @@
 ---
 id: "2026-12-24_cip000A-pods-mirror-fallback"
 title: "CIP-000A: Download timeout and mirror fallback in pods"
-status: "In Progress"
+status: "Completed"
 priority: "High"
 created: "2026-12-24"
 last_updated: "2026-12-24"
@@ -33,7 +33,7 @@ at the datasets_mirror copy. CMU stays the primary URL.
 - [x] Network-free unit tests from the CIP-000A testing strategy pass
 - [x] CHANGELOG entry under Unreleased
 - [x] Manual check with an empty cache: `cmu_mocap_high_five()` and `cmu_mocap('35', ['01'])` load from the mirror
-- [ ] mlatcl/gpss smoke notebooks 08 and 12 pass
+- [x] mlatcl/gpss smoke notebooks 08 and 12 pass
 
 ## Related
 
@@ -54,3 +54,7 @@ cache and CMU down: `cmu_mocap_high_five()` took 11 s and
 The first version retried CMU for every file, which would have cost 60 s each;
 the session memory of failed primaries fixes that. Remaining: the gpss
 smoke run.
+
+### 2026-12-24 (later)
+
+PR #21 merged. gpss smoke run 51629001699 passes 13/13 with CMU still down. Completed.
