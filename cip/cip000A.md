@@ -3,7 +3,7 @@ author: "Neil D. Lawrence"
 created: "2026-12-24"
 id: "000A"
 last_updated: "2026-12-24"
-status: "Proposed"
+status: "In Progress"
 compressed: false
 related_requirements: []
 related_cips: ["0005", "0006", "0007"]
@@ -24,8 +24,8 @@ title: "CMU motion capture: fall back to datasets_mirror when mocap.cs.cmu.edu i
 ## Status
 
 - [x] Proposed - Initial idea documented
-- [ ] Accepted - Approved, ready to start work
-- [ ] In Progress - Actively being implemented
+- [x] Accepted - Approved, ready to start work (2026-12-24)
+- [x] In Progress - Actively being implemented
 - [ ] Implemented - Work complete, awaiting verification
 - [ ] Closed - Verified and complete
 - [ ] Rejected - Will not be implemented (add reason, use superseded_by if replaced)
@@ -91,8 +91,9 @@ from a local pods cache that was populated from CMU in October 2021:
 | 35 | `35.asf`, `35_01.amc`–`35_34.amc` except `35_27.amc` | `cmu_mocap_35_walk_jog`; `cmu_mocap('35', ['01'])` (gpss 08) |
 | 49 | `49.asf`, `49_18.amc`–`49_20.amc` | `cmu_mocap_49_balance` |
 
-That is 42 files and about 11 MB, all plain text and small enough for normal
-git (no LFS). They go under `cmu_mocap/subjects/<subject>/`, which mirrors
+That is 42 files and about 23 MB, all plain text and small enough for normal
+git (no LFS). The `.amc` files have CRLF line endings, so they are marked
+`-text` in `.gitattributes` to keep the mirrored bytes identical to CMU's. They go under `cmu_mocap/subjects/<subject>/`, which mirrors
 CMU's own layout, so a URL maps to the mirror by replacing one prefix:
 
 ```
@@ -211,6 +212,7 @@ original hosts disappear, the purpose stated in datasets_mirror's README.
 ## Implementation Status
 
 - [ ] datasets_mirror: `cmu_mocap/subjects/{20,21,35,49}` and README
+  ([datasets_mirror#5](https://github.com/lawrennd/datasets_mirror/pull/5), open)
 - [ ] pods: `download_url` timeout
 - [ ] pods: mirror fallback in `download_data`
 - [ ] pods: `mirrors` on `cmu_mocap_full` (JSON and YAML)
