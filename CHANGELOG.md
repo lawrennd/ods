@@ -15,6 +15,12 @@ GitHub release notes (CIP-0008).
 
 ### Changes
 
+- `download_url` gives up after 60 seconds without a response instead of
+  waiting for the operating system (new `timeout` argument), and a data
+  resource can list `mirrors` that `download_data` falls back to when the
+  primary URL fails. `cmu_mocap_full` falls back to datasets_mirror for
+  subjects 20, 21, 35 and 49 while `mocap.cs.cmu.edu` is unreachable (CIP-000A, #21).
+
 ### Fixes
 
 ## 0.1.20 (2026-12-23)
