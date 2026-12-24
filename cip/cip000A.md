@@ -3,7 +3,7 @@ author: "Neil D. Lawrence"
 created: "2026-12-24"
 id: "000A"
 last_updated: "2026-12-24"
-status: "In Progress"
+status: "Closed"
 compressed: false
 related_requirements: []
 related_cips: ["0005", "0006", "0007"]
@@ -26,8 +26,8 @@ title: "CMU motion capture: fall back to datasets_mirror when mocap.cs.cmu.edu i
 - [x] Proposed - Initial idea documented
 - [x] Accepted - Approved, ready to start work (2026-12-24)
 - [x] In Progress - Actively being implemented
-- [ ] Implemented - Work complete, awaiting verification
-- [ ] Closed - Verified and complete
+- [x] Implemented - Work complete (2026-12-24, PR #21)
+- [x] Closed - Verified 2026-12-24 ([mlatcl/gpss run 51629001699](https://github.com/mlatcl/gpss/actions/runs/51629001699))
 - [ ] Rejected - Will not be implemented (add reason, use superseded_by if replaced)
 - [ ] Deferred - Postponed (use blocked_by field to indicate blocker)
 
@@ -231,7 +231,7 @@ original hosts disappear, the purpose stated in datasets_mirror's README.
 - [x] pods: `mirrors` on `cmu_mocap_full` (JSON and YAML)
 - [x] Unit tests
 - [x] CHANGELOG
-- [ ] mlatcl/gpss smoke notebooks 08 and 12 pass
+- [x] mlatcl/gpss smoke notebooks 08 and 12 pass ([mlatcl/gpss run 51629001699](https://github.com/mlatcl/gpss/actions/runs/51629001699): 13/13 with CMU still down; 08 took 73 s, one timeout then the mirror)
 
 ## References
 
