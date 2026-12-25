@@ -15,6 +15,11 @@ GitHub release notes (CIP-0008).
 
 ### Changes
 
+- When a lynguine with `remote.type: data_resources` is installed,
+  `bmi_steps`, `olympic_marathon_men`, `mcycle` and
+  `della_gatta_TRP63_gene_expression` load through CIP-0009 specifications.
+  The 0.1.20 loaders remain as a fallback until lynguine with that hook is
+  released.
 - `download_url` gives up after 60 seconds without a response instead of
   waiting for the operating system (new `timeout` argument), and a data
   resource can list `mirrors` that `download_data` falls back to when the

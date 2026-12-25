@@ -90,6 +90,12 @@ This file provides an overview of all current backlog items organized by categor
 
 - [Fix Broken Data URLs in Dataset Resources](bugs/2025-07-11_broken-data-urls.md)
 
+- [CIP-0009: settle specification format and write the generic shim](features/2026-12-25_cip0009-spec-format-and-shim.md)
+
+- [CIP-0009: decide whether football_data can be a specification](features/2026-12-25_cip0009-football-data-decision.md)
+
+- [CIP-0009: port five pilot datasets to specifications](features/2026-12-25_cip0009-pilot-datasets.md)
+
 
 ## Recently Abandoned Tasks
 

@@ -1,0 +1,25 @@
+name: della_gatta_TRP63_gene_expression
+catalogue: della_gatta
+
+parameters:
+  gene_number:
+    default: null
+
+plugins:
+  - pods.lynguine_io
+
+input:
+  type: pods_della_gatta_mat
+  filename: DellaGattadata.mat
+  index:
+    type: row_number
+
+roles:
+  X: [time]
+  Y:
+    prefix: g
+    select_parameter: gene_number
+
+returns:
+  gene_number:
+    parameter: gene_number
