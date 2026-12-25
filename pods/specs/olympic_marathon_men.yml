@@ -1,0 +1,21 @@
+name: olympic_marathon_men
+catalogue: olympic_marathon_men
+
+input:
+  type: csv
+  filename: olympicMarathonTimes.csv
+  column_names: [year, pace]
+  index:
+    type: row_number
+
+roles:
+  X: [year]
+  Y: [pace]
+
+cast:
+  X: float64
+  Y: float64
+
+returns:
+  covariates: ['decimalyear(year,%Y)']
+  response: [pace]

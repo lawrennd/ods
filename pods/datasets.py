@@ -33,6 +33,7 @@ import pandas as pd
 
 from .config import *
 from . import access
+from . import spec
 from . import util
 
 DATAPATH = os.path.expanduser(os.path.expandvars(config.get("datasets", "dir")))
@@ -74,6 +75,9 @@ default_seed = 10000
 
 
 def bmi_steps(data_set="bmi_steps"):
+    loaded = spec.load_if_ready("bmi_steps", data_set=data_set)
+    if loaded is not None:
+        return loaded
     if not access.data_available(data_set):
         access.download_data(data_set)
 
@@ -135,6 +139,13 @@ def brendan_faces(data_set="brendan_faces"):
 
 
 def della_gatta_TRP63_gene_expression(data_set="della_gatta", gene_number=None):
+    loaded = spec.load_if_ready(
+        "della_gatta_TRP63_gene_expression",
+        data_set=data_set,
+        gene_number=gene_number,
+    )
+    if loaded is not None:
+        return loaded
     if not access.data_available(data_set):
         access.download_data(data_set)
     mat_data = scipy.io.loadmat(os.path.join(access.DATAPATH, data_set, "DellaGattadata.mat"))
@@ -2411,6 +2422,9 @@ def olympic_400m_men(data_set="rogers_girolami_data"):
 
 
 def olympic_marathon_men(data_set="olympic_marathon_men"):
+    loaded = spec.load_if_ready("olympic_marathon_men", data_set=data_set)
+    if loaded is not None:
+        return loaded
     if not access.data_available(data_set):
         access.download_data(data_set)
     olympics = np.genfromtxt(
@@ -3072,6 +3086,9 @@ def cmu_mocap(
 
 
 def mcycle(data_set="mcycle", seed=default_seed):
+    loaded = spec.load_if_ready("mcycle", data_set=data_set, seed=seed)
+    if loaded is not None:
+        return loaded
     if not access.data_available(data_set):
         access.download_data(data_set)
 

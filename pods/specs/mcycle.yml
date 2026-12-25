@@ -1,0 +1,24 @@
+name: mcycle
+catalogue: mcycle
+
+parameters:
+  seed:
+    default: 10000
+
+input:
+  type: csv
+  filename: motor.csv
+  header: 0
+  index:
+    type: row_number
+
+shuffle:
+  seed_parameter: seed
+
+roles:
+  X: [times]
+  Y: [accel]
+
+returns:
+  covariates: [times]
+  response: [acceleration]

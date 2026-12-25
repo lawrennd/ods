@@ -1,0 +1,17 @@
+name: bmi_steps
+catalogue: bmi_steps
+
+input:
+  type: csv
+  filename: steps-bmi-data.csv
+  header: 0
+  index:
+    type: row_number
+
+roles:
+  X: [steps, bmi]
+  Y: [gender]
+
+returns:
+  covariates: [steps, bmi]
+  response: [gender]

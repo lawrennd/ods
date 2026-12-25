@@ -43,7 +43,7 @@ Each CIP can have one of the following statuses:
 - [CIP-0006](./cip0006.md): Kalinka et al. (2010) D. melanogaster hourglass expression via datasets_mirror (Implemented)
 - [CIP-0007](./cip0007.md): Barenco et al. (2006) p53 five-gene extract via datasets_mirror (In Progress)
 - [CIP-0008](./cip0008.md): Release workflow aligned with GPy: changelog, staged publish, release validation (In Progress)
-- [CIP-0009](./cip0009.md): Pods 1.0.0: datasets as lynguine specifications (Proposed)
+- [CIP-0009](./cip0009.md): Pods 1.0.0: datasets as lynguine specifications (In Progress)
 - [CIP-000A](./cip000A.md): CMU motion capture: fall back to datasets_mirror when mocap.cs.cmu.edu is unreachable (Closed)
 
 ## Creating a Good CIP
