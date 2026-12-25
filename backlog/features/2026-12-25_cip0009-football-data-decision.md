@@ -46,3 +46,8 @@ Task created on Accept of CIP-0009.
 `football_data` needs catalogue rewriting, season-dependent files, and
 Python encodings for leagues, dates and teams. It stays a 0.1.20 loader.
 CIP-0009 records that the 24 plain ports wait on this decision.
+
+### 2026-12-25 (revision)
+
+CIP-0009 revised: `football_data` and the other catalogue-rewriting
+loaders stay Python. The 24 plain datasets may proceed.
